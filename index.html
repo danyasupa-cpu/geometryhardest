@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Самые сложные уровни в Geometry Dash</title>
+    <link rel="icon" href="fav.png" type="image/x-icon">
+    <style>
+        /* Все стили из предыдущего кода */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f1a;
+            color: #e0e0ff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #ff3366, #ff9933);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: #ff3366;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: #b8b8e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #ff3366;
+            background-color: rgba(255, 51, 102, 0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(15, 15, 26, 0.8), rgba(15, 15, 26, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a1a2e"/><path d="M0 0L100 100M100 0L0 100" stroke="%23333" stroke-width="1"/></svg>');
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ff3366, #ff9933, #33ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #b8b8e6;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff3366, #ff9933);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.6);
+        }
+        
+        .levels-section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: #ff9933;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3366, #ff9933);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .level-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2a2a4a;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .level-image {
+            height: 180px;
+            background-color: #2a2a4a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ff3366;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .level-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 51, 102, 0.2), rgba(255, 153, 51, 0.2));
+        }
+        
+        .level-content {
+            padding: 20px;
+        }
+        
+        .level-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ff9933;
+        }
+        
+        .level-difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .extreme {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #ff6666;
+            border: 1px solid #ff6666;
+        }
+        
+        .insane {
+            background-color: rgba(255, 102, 0, 0.2);
+            color: #ff9933;
+            border: 1px solid #ff9933;
+        }
+        
+        .hard {
+            background-color: rgba(255, 204, 0, 0.2);
+            color: #ffcc00;
+            border: 1px solid #ffcc00;
+        }
+        
+        .level-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #b8b8e6;
+        }
+        
+        .level-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #3366ff, #33ccff);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(51, 102, 255, 0.4);
+        }
+        
+        .level-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(51, 102, 255, 0.6);
+        }
+        
+        .demo-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            margin: 50px 0;
+        }
+        
+        .demo-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .demo-content {
+            flex: 1;
+        }
+        
+        .demo-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #33ccff;
+        }
+        
+        .demo-content p {
+            margin-bottom: 20px;
+            color: #b8b8e6;
+        }
+        
+        .demo-visual {
+            flex: 1;
+            height: 300px;
+            background: linear-gradient(145deg, #0f0f1a, #1a1a2e);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .demo-cube {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff3366, #ff9933);
+            border-radius: 8px;
+            animation: cubeJump 2s infinite ease-in-out;
+            position: relative;
+        }
+        
+        @keyframes cubeJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-80px) rotate(180deg); }
+        }
+        
+        .demo-spikes {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .spike {
+            width: 30px;
+            height: 30px;
+            background-color: #ff3366;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: translateY(15px);
+            animation: spikePulse 2s infinite;
+        }
+        
+        @keyframes spikePulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #0a0a14 0%, #0f0f1a 100%);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: #ff9933;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #b8b8e6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #ff3366;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a4a;
+            color: #8888cc;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .demo-container {
+                flex-direction: column;
+            }
+            
+            .demo-visual {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <div class="logo-icon">♦</div>
+                        <h1>Geometry Dash Extreme</h1>
+                    </a>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Главная</a></li>
+                        <li><a href="#levels">Уровни</a></li>
+                        <li><a href="#demo">Демо</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="container">
+            <h2>Самые сложные уровни в Geometry Dash</h2>
+            <p>Откройте для себя невероятно сложные уровни, которые бросают вызов даже самым опытным игрокам. Исследуйте, изучайте и пытайтесь пройти невозможное!</p>
+            <a href="#levels" class="cta-button">Исследовать уровни</a>
+        </div>
+    </section>
+
+    <!-- Секция с уровнями -->
+    <section class="levels-section" id="levels">
+        <div class="container">
+            <h2 class="section-title">Топ сложнейших уровней</h2>
+            <div class="levels-grid">
+                <!-- Уровень 1 -->
+                <div class="level-card">
+                    <div class="level-image">
+                        <span>♦</span>
+                    </div>
+                    <div class="level-content">
+                        <h3 class="level-title">Bloodlust</h3>
+                        <span class="level-difficulty extreme">Extreme Demon</span>
+                        <p>Один из самых известных уровней Extreme Demon сложности. Созданный player Ion, этот уровень требует невероятной точности и терпения.</p>
+                        <div class="level-stats">
+                            <span>Создатель: Ion</span>
+                            <span>Объекты: 80k+</span>
+                        </div>
+                        <a href="#bloodlust" class="level-button">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Уровень 2 -->
+                <div class="level-card">
+                    <div class="level-image">
+                        <span>▲</span>
+                    </div>
+                    <div class="level-content">
+                        <h3 class="level-title">Sakupen Hell</h3>
+                        <span class="level-difficulty extreme">Extreme Demon</span>
+                        <p>Невероятно быстрый и техничный уровень, созданный Noobas. Известен своим сложным геймплеем и минималистичным дизайном.</p>
+                        <div class="level-stats">
+                            <span>Создатель: Noobas</span>
+                            <span>Объекты: 45k+</span>
+                        </div>
+                        <a href="#sakupen-hell" class="level-button">Подробнее</a>
+                    </div>
+                </div>
+                
+                <!-- Уровень 3 -->
+                <div class="level-card">
+                    <div class="level-image">
+                        <span>●</span>
+                    </div>
+                    <div class="level-content">
+                        <h3 class="level-title">The Golden</h3>
+                        <span class="level-difficulty extreme">Extreme Demon</span>
+                        <p>Уровень от Bo, который славится своей сложной версткой и требовательностью к точности выполнения всех действий.</p>
+                        <div class="level-stats">
+                            <span>Создатель: Bo</span>
+                            <span>Объекты: 70k+</span>
+                        </div>
+                        <a href="#the-golden" class="level-button">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция с демонстрацией -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <div class="demo-container">
+                <div class="demo-content">
+                    <h3>Сложность в действии</h3>
+                    <p>Geometry Dash - это ритмичная платформерная игра, где игрок управляет геометрической фигурой, преодолевая различные препятствия.</p>
+                    <p>Самые сложные уровни требуют невероятной точности, быстрой реакции и сотен часов практики. Каждое движение должно быть выверено до миллисекунды.</p>
+                    <p>Попробуйте представить, как сложно пройти уровень, где малейшая ошибка означает начало заново!</p>
+                </div>
+                <div class="demo-visual">
+                    <div class="demo-cube"></div>
+                    <div class="demo-spikes">
+                        <div class="spike"></div>
+                        <div class="spike"></div>
+                        <div class="spike"></div>
+                        <div class="spike"></div>
+                        <div class="spike"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О проекте</h3>
+                    <p>Geometry Dash Extreme - это ресурс, посвященный самым сложным уровням в игре Geometry Dash. Мы собираем информацию о невероятных творениях сообщества.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#levels">Топ уровней</a></li>
+                        <li><a href="#demo">Демонстрация</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        
+                        <li><a href="#">danyasupa@gmail.com</a></li>
+                        <li><a href="#">+7 916 568 19-29</a></li>
+                        
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Geometry Dash Extreme. Все права защищены. Этот сайт не аффилирован с RobTop Games.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                if (targetId === 'bloodlust') {
+                    showLevelModal('Bloodlust', '♦', 'Extreme Demon', 'Ion', '80,000+', '2мин 15сек', 
+                        'Bloodlust - один из самых известных уровней Extreme Demon сложности. Созданный талантливым игроком Ion, этот уровень стал настоящим испытанием для самых опытных игроков сообщества.');
+                } else if (targetId === 'sakupen-hell') {
+                    showLevelModal('Sakupen Hell', '▲', 'Extreme Demon', 'Noobas', '45,000+', '1мин 50сек', 
+                        'Sakupen Hell - невероятно быстрый и техничный уровень, созданный Noobas. Известен своим сложным геймплеем и минималистичным дизайном.');
+                } else if (targetId === 'the-golden') {
+                    showLevelModal('The Golden', '●', 'Extreme Demon', 'Bo', '70,000+', '2мин 05сек', 
+                        'The Golden - великолепный уровень от создателя Bo, который славится своей сложной версткой и требовательностью к точности выполнения всех действий.');
+                } else {
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Функция показа модального окна с информацией об уровне
+        function showLevelModal(title, icon, difficulty, creator, objects, length, description) {
+            // Создаем модальное окно
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            `;
+
+            modal.innerHTML = `
+                <div style="
+                    background: linear-gradient(145deg, #1a1a2e, #16213e);
+                    padding: 30px;
+                    border-radius: 12px;
+                    max-width: 500px;
+                    width: 90%;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                    border: 1px solid #2a2a4a;
+                    position: relative;
+                ">
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        position: absolute;
+                        top: 15px;
+                        right: 15px;
+                        background: none;
+                        border: none;
+                        color: #ff3366;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                    ">×</button>
+                    
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="font-size: 4rem; color: #ff3366; margin-bottom: 10px;">${icon}</div>
+                        <h2 style="color: #ff9933; margin-bottom: 10px;">${title}</h2>
+                        <span style="
+                            display: inline-block;
+                            padding: 4px 12px;
+                            border-radius: 20px;
+                            font-size: 0.9rem;
+                            font-weight: bold;
+                            background-color: rgba(255, 0, 0, 0.2);
+                            color: #ff6666;
+                            border: 1px solid #ff6666;
+                            margin-bottom: 15px;
+                        ">${difficulty}</span>
+                    </div>
+                    
+                    <p style="color: #b8b8e6; margin-bottom: 20px; line-height: 1.6;">${description}</p>
+                    
+                    <div style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 15px;
+                        margin-bottom: 20px;
+                    ">
+                        <div style="background: rgba(42, 42, 74, 0.5); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 0.9rem; color: #8888cc; margin-bottom: 5px;">Создатель</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #ff9933;">${creator}</div>
+                        </div>
+                        <div style="background: rgba(42, 42, 74, 0.5); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 0.9rem; color: #8888cc; margin-bottom: 5px;">Объекты</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #ff9933;">${objects}</div>
+                        </div>
+                        <div style="background: rgba(42, 42, 74, 0.5); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 0.9rem; color: #8888cc; margin-bottom: 5px;">Длина</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #ff9933;">${length}</div>
+                        </div>
+                        <div style="background: rgba(42, 42, 74, 0.5); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 0.9rem; color: #8888cc; margin-bottom: 5px;">Рейтинг</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #ff9933;">⭐ 9.7/10</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: linear-gradient(90deg, #6666ff, #9966ff);
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 20px;
+                        font-weight: bold;
+                        cursor: pointer;
+                        width: 100%;
+                        transition: transform 0.3s;
+                    " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Закрыть</button>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Закрытие по клику вне модального окна
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
